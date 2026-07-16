@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CivilFind Payment</title>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #0d6efd,
+        #6610f2
+    );
+}
+
+.payment-card{
+
+    width:420px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.2);
+}
+
+.logo{
+
+    width:80px;
+    height:80px;
+
+    margin:auto;
+
+    background:#eef4ff;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:35px;
+
+    color:#0d6efd;
+
+    margin-bottom:20px;
+}
+
+h2{
+    color:#222;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.amount-box{
+
+    background:#f8f9fa;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    margin-bottom:25px;
+}
+
+.amount-label{
+    color:#666;
+    font-size:14px;
+}
+
+.amount{
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    color:#0d6efd;
+
+    margin-top:8px;
+}
+
+.features{
+
+    text-align:left;
+
+    margin-bottom:25px;
+}
+
+.features p{
+
+    margin:10px 0;
+
+    color:#555;
+}
+
+.features i{
+
+    color:green;
+
+    margin-right:10px;
+}
+
+.pay-btn{
+
+    width:100%;
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    background:#0d6efd;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.pay-btn:hover{
+
+    transform:translateY(-2px);
+
+    background:#0b5ed7;
+}
+
+.secure{
+
+    margin-top:15px;
+
+    color:#888;
+
+    font-size:13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="payment-card">
+
+    <div class="logo">
+        <i class="fas fa-credit-card"></i>
+    </div>
+
+    <h2>CivilFind Payment</h2>
+
+    <p class="subtitle">
+        Secure Razorpay Checkout
+    </p>
+
+    <div class="amount-box">
+
+        <div class="amount-label">
+            Total Amount
+        </div>
+
+        <div class="amount">
+            ₹{{ order.total_price }}
+        </div>
+
+    </div>
+
+    <div class="features">
+
+        <p>
+            <i class="fas fa-check-circle"></i>
+            UPI Payments
+        </p>
+
+        <p>
+            <i class="fas fa-check-circle"></i>
+            Credit & Debit Cards
+        </p>
+
+        <p>
+            <i class="fas fa-check-circle"></i>
+            Net Banking
+        </p>
+
+        <p>
+            <i class="fas fa-lock"></i>
+            100% Secure Payment
+        </p>
+
+    </div>
+
+    <button id="rzp-button" class="pay-btn">
+
+        <i class="fas fa-wallet"></i>
+
+        Pay ₹{{ order.total_price }}
+
+    </button><br><br>
+    
+        <a href="/payments/success/{{ order.id }}/?payment_id=TEST123"
+   class="btn btn-success">
+   <button class="pay-btn">Simulate Payment Success</button>
+</a>
+    
+
+    <p class="secure">
+        Powered by Razorpay
+    </p>
+
+</div>
+
+<script>
+
+var options = {
+
+    key: "{{ razorpay_key }}",
+
+    amount: "{{ amount }}",
+
+    currency: "INR",
+
+    name: "CivilFind",
+
+    description: "Construction Materials",
+
+    order_id: "{{ razorpay_order_id }}",
+
+    prefill:{
+        name:"{{ request.user.username }}",
+        email:"test@gmail.com",
+        contact:"9876543210"
+    },
+
+    method:{
+        upi:true,
+        card:true,
+        netbanking:true,
+        wallet:false
+    },
+
+    handler:function(response){
+
+        window.location.href =
+        "/payments/success/{{ order.id }}/?payment_id=" +
+        response.razorpay_payment_id;
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById("rzp-button")
+.onclick=function(e){
+
+    rzp.open();
+
+    e.preventDefault();
+};
+rzp.on('payment.failed', function (response) {
+
+    console.log(response.error);
+
+    alert(
+        "Reason: " +
+        response.error.description
+    );
+
+});
+
+</script>
+
+</body>
+</html>

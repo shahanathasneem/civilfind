@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">All Suppliers</h2>
+
+<div class="row">
+
+    {% for item in supplier_data %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow p-3">
+
+            <h4>
+                {{ item.supplier.company_name }}
+            </h4>
+
+            <p>
+                📍 {{ item.supplier.location }}
+            </p>
+
+            <p>
+                📞 {{ item.supplier.phone }}
+            </p>
+
+            <h5>
+
+                ⭐ {{ item.avg_rating }}/5
+
+            </h5>
+
+            <!-- STARS -->
+
+            <div style="font-size:25px; color:orange;">
+
+                {% for i in "12345" %}
+
+                    {% if forloop.counter <= item.avg_rating %}
+
+                        ★
+
+                    {% else %}
+
+                        ☆
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            <br>
+
+            <a
+            href="{% url 'rate_supplier' item.supplier.id %}"
+            class="btn btn-primary">
+
+            Rate Supplier
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

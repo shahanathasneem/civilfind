@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4 mx-auto" style="max-width:400px;">
+    <h3>Edit Category</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input name="name" value="{{ category.name }}" class="form-control mb-2">
+        <button class="btn btn-warning">Update</button>
+    </form>
+</div>
+
+{% endblock %}

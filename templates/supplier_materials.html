@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-4">
+
+```
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">My Materials</h2>
+        <p class="text-muted">
+            Manage your construction material inventory
+        </p>
+    </div>
+
+    <a href="{% url 'add_material' %}" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i>
+        Add Material
+    </a>
+</div>
+
+<div class="card shadow border-0">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Material</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for m in materials %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="d-flex align-items-center">
+
+                                {% if m.image %}
+                                <img src="{{ m.image.url }}"
+                                     width="60"
+                                     height="60"
+                                     class="rounded me-3"
+                                     style="object-fit:cover;">
+                                {% endif %}
+
+                                <div>
+                                    <strong>{{ m.name }}</strong>
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            <span class="badge bg-info">
+                                {{ m.category.name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong class="text-success">
+                                ₹{{ m.price }}
+                            </strong>
+                        </td>
+
+                        <td>
+
+                            {% if m.quantity > 20 %}
+                                <span class="badge bg-success">
+                                    {{ m.quantity }} Available
+                                </span>
+
+                            {% elif m.quantity > 5 %}
+                                <span class="badge bg-warning text-dark">
+                                    {{ m.quantity }} Left
+                                </span>
+
+                            {% else %}
+                                <span class="badge bg-danger">
+                                    Low Stock ({{ m.quantity }})
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ m.description|truncatechars:60 }}
+                        </td>
+
+                        <td>
+
+                            <a href="{% url 'edit_material' m.id %}"
+                               class="btn btn-warning btn-sm">
+
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+
+                            <a href="{% url 'delete_material' m.id %}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this material?')">
+
+                                <i class="bi bi-trash"></i>
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+
+                            <i class="bi bi-box-seam fs-1 text-muted"></i>
+
+                            <h5 class="mt-3">
+                                No Materials Found
+                            </h5>
+
+                            <a href="{% url 'add_material' %}"
+                               class="btn btn-primary mt-2">
+
+                                Add Your First Material
+
+                            </a>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

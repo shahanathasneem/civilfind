@@ -1,0 +1,336 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+
+.page-title{
+    font-weight:700;
+    color:#1f2937;
+}
+
+.filter-box{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    border:1px solid #eef2f7;
+}
+
+.material-card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    background:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:all .3s ease;
+}
+
+.material-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.material-card img{
+    height:230px;
+    object-fit:cover;
+}
+
+.material-card .card-body{
+    padding:22px;
+}
+
+.price{
+    color:#16a34a;
+    font-size:24px;
+    font-weight:700;
+}
+
+.stock{
+    color:#2563eb;
+    font-weight:600;
+}
+
+.supplier{
+    color:#6b7280;
+}
+
+.btn-view{
+    background:#1f2937;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.btn-view:hover{
+    background:#111827;
+    color:white;
+}
+
+.btn-cart{
+    background:#ff7b00;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.btn-cart:hover{
+    background:#e56d00;
+    color:white;
+}
+
+.notify-btn{
+    background:#f59e0b;
+    color:white;
+    border:none;
+    border-radius:10px;
+    margin-top:10px;
+    font-weight:600;
+}
+
+.notify-btn:hover{
+    background:#d97706;
+    color:white;
+}
+
+.card-category{
+    display:inline-block;
+    background:#eff6ff;
+    color:#2563eb;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+}
+
+</style>
+
+<div class="container mt-4">
+
+<h2 class="page-title mb-4">
+
+🏗 Available Materials
+
+</h2>
+
+<!-- FILTER -->
+
+<div class="filter-box mb-5">
+
+<form method="GET">
+
+<div class="row g-3">
+
+<div class="col-md-4">
+
+<input
+type="text"
+name="q"
+placeholder="Search material..."
+value="{{ request.GET.q }}"
+class="form-control">
+
+</div>
+
+<div class="col-md-3">
+
+<select
+name="category"
+class="form-select">
+
+<option value="">All Categories</option>
+
+{% for c in categories %}
+
+<option
+value="{{ c.id }}"
+{% if request.GET.category == c.id|stringformat:"s" %}
+selected
+{% endif %}>
+
+{{ c.name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="col-md-3">
+
+<select
+name="filter"
+class="form-select">
+
+<option value="">Sort By</option>
+
+<option value="cheap">
+
+Price Low → High
+
+</option>
+
+<option value="costly">
+
+Price High → Low
+
+</option>
+
+</select>
+
+</div>
+
+<div class="col-md-2">
+
+<button class="btn btn-warning w-100">
+
+Apply
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- PRODUCT CARDS -->
+
+<div class="row">
+
+{% for m in materials %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card material-card h-100">
+
+{% if m.image %}
+
+<img src="{{ m.image.url }}">
+
+{% else %}
+
+<img src="https://via.placeholder.com/500x300">
+
+{% endif %}
+
+<div class="card-body">
+
+<h4>
+
+{{ m.name }}
+
+</h4>
+
+<span class="card-category">
+    {{ m.category.name }}
+</span>
+<p>
+
+{{ m.description|truncatewords:15 }}
+
+</p>
+
+<div class="price mb-2">
+
+₹ {{ m.price }}
+
+</div>
+
+<p class="stock">
+
+Stock :
+{{ m.quantity }}
+
+</p>
+
+<p class="supplier">
+
+Supplier :
+<b>{{ m.supplier.company_name }}</b>
+
+</p>
+
+<div class="d-grid">
+
+<div class="row">
+
+<div class="col-6">
+
+<a href="{% url 'material_detail' m.id %}"
+class="btn btn-dark w-100">
+
+View Details
+
+</a>
+
+</div>
+
+{% if m.quantity == 0 %}
+<div class="col-6">
+
+<a href="{% url 'add_to_cart' m.id %}"
+class="btn btn-success w-100 disabled">
+
+Cart
+
+</a>
+
+</div>
+{% else %}
+<div class="col-6">
+
+<a href="{% url 'add_to_cart' m.id %}"
+class="btn btn-success w-100">
+
+Cart
+
+</a>
+
+</div>
+{% endif %}
+
+</div>
+{% if m.quantity <= 0 %}
+
+<a href="{% url 'notify_me' m.id %}"
+   class="btn btn-warning">
+
+   Notify Me
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="text-center">
+
+<h4>
+
+No materials found.
+
+</h4>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="auth-card mt-5">
+
+                <div class="text-center mb-4">
+
+                    <i class="bi bi-truck fs-1 logo-icon"></i>
+
+                    <h2 class="fw-bold">
+                        Supplier Registration
+                    </h2>
+
+                    <p class="page-subtitle">
+                        Sell cement, bricks, steel, sand and more
+                    </p>
+
+                </div>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <input
+                        name="company_name"
+                        class="form-control mb-3"
+                        placeholder="Company Name">
+
+                    <input
+                        name="username"
+                        class="form-control mb-3"
+                        placeholder="Username">
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control mb-3"
+                        placeholder="Password">
+
+                    <textarea
+                        name="address"
+                        class="form-control mb-3"
+                        rows="3"
+                        placeholder="Company Address"></textarea>
+
+                    <input
+                        name="phone"
+                        class="form-control mb-3"
+                        placeholder="Phone Number">
+
+                    <input
+                        name="location"
+                        class="form-control mb-3"
+                        placeholder="Location">
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control mb-3"
+                        placeholder="Email Address">
+
+                    <button class="btn civil-btn w-100">
+                        Register Supplier
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

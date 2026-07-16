@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+
+.cart-header{
+    background: linear-gradient(135deg,#1f2937,#374151);
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.cart-table{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.cart-table thead{
+    background:#f8fafc;
+}
+
+.cart-table th{
+    color:#374151;
+    font-weight:700;
+    border:none;
+    padding:15px;
+}
+
+.cart-table td{
+    vertical-align:middle;
+    padding:15px;
+}
+
+.qty-btn{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    font-weight:bold;
+}
+
+.total-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    margin-top:20px;
+}
+
+.total-price{
+    color:#16a34a;
+    font-size:30px;
+    font-weight:700;
+}
+
+.checkout-btn{
+    background:#ff7b00;
+    border:none;
+    padding:12px 35px;
+    border-radius:10px;
+    color:white;
+    font-weight:600;
+}
+
+.checkout-btn:hover{
+    background:#e56d00;
+    color:white;
+}
+
+.remove-btn{
+    border-radius:8px;
+}
+
+</style>
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="alert alert-danger">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+<!-- <h3>Your Cart</h3> -->
+ <div class="cart-header">
+    <h2>
+        <i class="bi bi-cart3 me-2"></i>
+        Shopping Cart
+    </h2>
+    <p class="mb-0">
+        Review your selected construction materials
+    </p>
+</div>
+
+
+    <table class="table cart-table">
+    <thead>
+<tr>
+    <th>Material</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Total</th>
+    <th>Action</th>
+</tr>
+</thead>
+<tbody></tbody>
+
+    {% for item in cart_items %}
+    <tr>
+        <td>{{ item.material.name }}</td>
+        <td>{{ item.material.price }}</td>
+
+        <td>
+            <a href="{% url 'decrease_qty' item.id %}" class="btn btn-sm btn-danger">-</a>
+            {{ item.quantity }}
+            <a href="{% url 'increase_qty' item.id %}" class="btn btn-sm btn-success">+</a>
+        </td>
+
+        <td>
+
+₹ {{ item.subtotal|floatformat:2 }}
+
+</td>
+</td>
+
+        <td>
+            <a href="{% url 'remove_item' item.id %}"
+class="btn btn-danger btn-sm remove-btn">
+Remove
+</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<div class="total-box text-end">
+
+    <h5>Total Amount</h5>
+
+    <div class="total-price">
+        ₹ {{ total }}
+    </div>
+
+    <a href="{% url 'place_order' %}"
+       class="btn checkout-btn mt-3">
+
+        <i class="bi bi-credit-card me-2"></i>
+        Proceed to Checkout
+
+    </a>
+
+</div>
+
+{% endblock %}

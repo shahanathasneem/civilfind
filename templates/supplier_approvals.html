@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Supplier Approvals</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Company</th>
+        <th>Username</th>
+        <th>Phone</th>
+        <th>Location</th>
+        <th>Action</th>
+    </tr>
+
+    {% for s in suppliers %}
+    <tr>
+        <td>{{ s.company_name }}</td>
+        <td>{{ s.username }}</td>
+        <td>{{ s.phone }}</td>
+        <td>{{ s.location }}</td>
+        <td>
+            <a href="{% url 'approve_supplier' s.id %}" class="btn btn-success btn-sm">Approve</a>
+            <a href="{% url 'reject_supplier' s.id %}" class="btn btn-danger btn-sm">Reject</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

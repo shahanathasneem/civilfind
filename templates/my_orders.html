@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+
+.orders-table{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.orders-table thead{
+    background:#f8fafc;
+}
+
+.orders-table th{
+    color:#374151;
+    font-weight:700;
+    border:none;
+    padding:16px;
+}
+
+.orders-table td{
+    vertical-align:middle;
+    padding:16px;
+}
+
+.pay-btn{
+    background:#16a34a;
+    border:none;
+    border-radius:8px;
+    font-weight:600;
+    color:white;
+}
+
+.pay-btn:hover{
+    background:#15803d;
+    color:white;
+}
+
+.invoice-btn{
+    background:#2563eb;
+    border:none;
+    border-radius:8px;
+    font-weight:600;
+    color:white;
+}
+
+.invoice-btn:hover{
+    background:#1d4ed8;
+    color:white;
+}
+
+.status-text{
+    font-weight:600;
+}
+
+</style>
+
+<div class="container mt-4">
+
+`<div class="bg-white p-4 rounded-4 shadow-sm mb-4 border-start border-5"
+     style="border-color:#ff7b00 !important;">
+
+    <h2 class="fw-bold mb-2" style="color:#1f2937;">
+        <i class="bi bi-bag-check-fill me-2"
+           style="color:#ff7b00;"></i>
+        My Orders
+    </h2>
+
+    <p class="text-muted mb-0">
+        Track your purchases and payment history
+    </p>
+
+</div>
+
+<div class="table-responsive">
+
+    <table class="table orders-table table-hover">
+
+        <thead>
+
+            <tr>
+
+                <th>Material</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Order Status</th>
+                <th>Payment Status</th>
+                <th>Action</th>
+                <th>Invoice</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for order in orders %}
+
+            <tr>
+
+                <td>
+                    {{ order.material.name }}
+                </td>
+
+                <td>
+                    {{ order.quantity }}
+                </td>
+
+                <td>
+                    ₹ {{ order.total_price }}
+                </td>
+
+                <td>
+
+                    {% if order.status == "Pending" %}
+
+                        <span class="badge bg-warning">
+                            Waiting Supplier
+                        </span>
+
+                    {% elif order.status == "Accepted" %}
+
+                        <span class="badge bg-primary">
+                            Accepted
+                        </span>
+
+                    {% elif order.status == "Completed" %}
+
+                        <span class="badge bg-success">
+                            Completed
+                        </span>
+
+                    {% elif order.status == "Rejected" %}
+
+                        <span class="badge bg-danger">
+                            Rejected
+                        </span>
+
+                    {% elif order.status == "Delivered" %}
+
+                        <span class="badge bg-success">
+                            Order Delivered
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if order.payment_status == "Paid" %}
+
+                        <span class="badge bg-success">
+                            Online Paid
+                        </span>
+
+                    {% elif order.payment_status == "COD" %}
+
+                        <span class="badge bg-info">
+                            Cash On Delivery
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+                            Pending Payment
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if order.payment_status == "Pending" %}
+
+                        <a href="{% url 'fake_payment' order.id %}"
+                           class="btn pay-btn btn-sm">
+
+                            Pay Now
+
+                        </a>
+
+                    {% elif order.status == "Pending" %}
+
+                        <span class="status-text text-warning">
+
+                            ⏳ Waiting Supplier Response
+
+                        </span>
+
+                    {% elif order.status == "Accepted" %}
+
+                        <span class="status-text text-primary">
+
+                            🚚 Out For Delivery
+
+                        </span>
+
+                    {% elif order.status == "Completed" %}
+
+                        <span class="status-text text-success">
+
+                            ✅ Completed
+
+                        </span>
+
+                    {% elif order.status == "Rejected" %}
+
+                        <span class="status-text text-danger">
+
+                            ❌ Rejected
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-text text-success">
+
+                            ✅ Completed
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if order.payment_status == "Paid" %}
+
+                        <a href="{% url 'download_invoice' order.id %}"
+   class="btn btn-sm rounded-pill px-3 text-white"
+   style="background:#1e3a8a; border:none;">
+
+   <i class="bi bi-file-earmark-pdf me-1"></i>
+   Invoice
+
+</a>
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

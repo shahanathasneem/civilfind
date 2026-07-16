@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-4">
+
+```
+<!-- Page Header -->
+<div class="mb-4">
+    <h2 class="fw-bold">Revenue Dashboard</h2>
+    <p class="text-muted">
+        Monitor your sales, revenue and order performance.
+    </p>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row g-4">
+
+    <!-- Revenue -->
+    <div class="col-lg-3 col-md-6">
+        <div class="card dashboard-card revenue">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <small class="text-muted">
+                            Total Revenue
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            ₹{{ total_revenue }}
+                        </h3>
+                    </div>
+
+                    <i class="bi bi-currency-rupee fs-1 text-success"></i>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders -->
+    <div class="col-lg-3 col-md-6">
+        <div class="card dashboard-card orders">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <small class="text-muted">
+                            Total Orders
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            {{ total_orders }}
+                        </h3>
+                    </div>
+
+                    <i class="bi bi-bag-check-fill fs-1 text-primary"></i>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delivered -->
+    <div class="col-lg-3 col-md-6">
+        <div class="card dashboard-card delivered">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <small class="text-muted">
+                            Delivered
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            {{ delivered_orders }}
+                        </h3>
+                    </div>
+
+                    <i class="bi bi-truck fs-1 text-info"></i>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending -->
+    <div class="col-lg-3 col-md-6">
+        <div class="card dashboard-card pending">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <small class="text-muted">
+                            Pending
+                        </small>
+
+                        <h3 class="fw-bold mt-2">
+                            {{ pending_orders }}
+                        </h3>
+                    </div>
+
+                    <i class="bi bi-clock-history fs-1 text-warning"></i>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Summary Section -->
+<div class="row mt-4">
+
+    <div class="col-md-8">
+
+        <div class="card dashboard-card">
+
+            <div class="card-header bg-white">
+                <h5 class="mb-0">
+                    Business Summary
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <table class="table">
+
+                    <tr>
+                        <td>Total Revenue</td>
+                        <td class="fw-bold">
+                            ₹{{ total_revenue }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Total Orders</td>
+                        <td class="fw-bold">
+                            {{ total_orders }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Delivered Orders</td>
+                        <td class="fw-bold text-success">
+                            {{ delivered_orders }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Pending Orders</td>
+                        <td class="fw-bold text-warning">
+                            {{ pending_orders }}
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card">
+
+            <div class="card-header bg-white">
+                <h5 class="mb-0">
+                    Status
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                {% if pending_orders == 0 %}
+
+                <div class="alert alert-success">
+                    All orders completed successfully.
+                </div>
+
+                {% else %}
+
+                <div class="alert alert-warning">
+                    {{ pending_orders }} order(s) pending delivery.
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

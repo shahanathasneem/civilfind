@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-4">
+
+```
+<!-- Welcome Section -->
+<div class="card border-0 shadow-lg mb-4">
+    <div class="card-body text-center p-5">
+        <h1 class="fw-bold text-dark">Supplier Dashboard</h1>
+        <p class="lead text-muted">
+            Welcome back, {{ request.user.company_name }}
+        </p>
+        <p class="text-secondary">
+            Manage materials, track orders and grow your business with CivilFind.
+        </p>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow h-100 text-center">
+            <div class="card-body p-4">
+                <i class="fas fa-plus-circle fa-3x text-primary mb-3"></i>
+                <h4>Add Material</h4>
+                <p class="text-muted">
+                    Add new construction materials to your inventory.
+                </p>
+                <a href="{% url 'add_material' %}" class="btn btn-primary">
+                    Add Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow h-100 text-center">
+            <div class="card-body p-4">
+                <i class="fas fa-boxes fa-3x text-info mb-3"></i>
+                <h4>View Materials</h4>
+                <p class="text-muted">
+                    Manage and update your listed materials.
+                </p>
+                <a href="{% url 'supplier_materials' %}" class="btn btn-info text-white">
+                    View Materials
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow h-100 text-center">
+            <div class="card-body p-4">
+                <i class="fas fa-shopping-cart fa-3x text-success mb-3"></i>
+                <h4>Orders</h4>
+                <p class="text-muted">
+                    Track customer orders and delivery status.
+                </p>
+                <a href="{% url 'supplier_orders' %}" class="btn btn-success">
+                    View Orders
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+```
+
+</div>
+
+{% endblock %}

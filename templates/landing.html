@@ -1,0 +1,721 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Civil Find</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:#111827;
+}
+
+.brand{
+    color:#f59e0b!important;
+    font-size:30px;
+    font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+url('https://images.unsplash.com/photo-1504307651254-35680f356dfd');
+
+background-size:cover;
+background-position:center;
+
+min-height:100vh;
+
+display:flex;
+align-items:center;
+
+color:white;
+}
+
+.hero h1{
+    font-size:65px;
+    font-weight:800;
+}
+
+.hero span{
+    color:#f59e0b;
+}
+
+.hero p{
+    font-size:20px;
+}
+
+/* BUTTONS */
+
+.main-btn{
+    background:#f59e0b;
+    color:white;
+    border:none;
+    padding:14px 28px;
+    border-radius:35px;
+    font-weight:600;
+}
+
+.main-btn:hover{
+    background:#d97706;
+}
+
+.outline-btn{
+    border:2px solid white;
+    color:white;
+    padding:14px 28px;
+    border-radius:35px;
+}
+
+/* FEATURE CARDS */
+
+.feature-card{
+
+border:none;
+
+border-radius:25px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+
+transition:.3s;
+
+padding:35px;
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+}
+
+.icon{
+
+font-size:50px;
+
+color:#f59e0b;
+
+margin-bottom:20px;
+}
+
+/* PRODUCTS */
+
+.product-card{
+
+border:none;
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.product-card img{
+    height:250px;
+    object-fit:cover;
+}
+
+/* REVIEWS */
+
+.review-card{
+
+border:none;
+
+border-radius:20px;
+
+padding:30px;
+
+box-shadow:0 6px 18px rgba(0,0,0,.1);
+}
+
+.star{
+    color:gold;
+}
+
+/* CTA */
+
+.cta{
+
+background:#111827;
+
+color:white;
+
+padding:80px 0;
+}
+
+/* FOOTER */
+
+footer{
+    background:black;
+    color:white;
+    padding:25px;
+}
+.quote-section{
+    background:#f8f9fa;
+}
+
+
+
+
+
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand brand" href="#">
+🏗 Civil Find
+</a>
+
+<div>
+
+<a href="{% url 'login' %}"
+class="btn btn-warning me-2">
+Login
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-7">
+
+<h1>
+
+Buy & Sell
+
+<span>Construction Materials</span>
+
+Online
+
+</h1>
+
+<p class="my-4">
+
+Find trusted suppliers for Cement, Steel,
+Bricks, Sand, Tiles, Pipes and more.
+
+Civil Find connects customers and suppliers
+on one smart marketplace.
+
+</p>
+
+<a href="{% url 'register_customer' %}"
+class="btn main-btn me-3">
+
+Start Shopping
+
+</a>
+
+<a href="{% url 'register_supplier' %}"
+class="btn outline-btn">
+
+Become Supplier
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="py-5 bg-warning text-dark">
+
+<div class="container">
+
+<div class="row text-center">
+
+<div class="col-md-3">
+    <h1 class="fw-bold">500+</h1>
+    <p>Suppliers</p>
+</div>
+
+<div class="col-md-3">
+    <h1 class="fw-bold">10K+</h1>
+    <p>Customers</p>
+</div>
+
+<div class="col-md-3">
+    <h1 class="fw-bold">50K+</h1>
+    <p>Orders Delivered</p>
+</div>
+
+<div class="col-md-3">
+    <h1 class="fw-bold">100+</h1>
+    <p>Cities Covered</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="text-center fw-bold mb-5">
+
+Why Choose Civil Find?
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="feature-card text-center">
+
+<i class="fa-solid fa-cart-shopping icon"></i>
+
+<h4>Easy Purchasing</h4>
+
+<p>
+
+Buy construction materials quickly
+from verified suppliers.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card text-center">
+
+<i class="fa-solid fa-truck icon"></i>
+
+<h4>Trusted Suppliers</h4>
+
+<p>
+
+Connect with approved suppliers
+and compare products.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="feature-card text-center">
+
+<i class="fa-solid fa-star icon"></i>
+
+<h4>Ratings & Reviews</h4>
+
+<p>
+
+See real customer reviews
+before buying.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="py-5 quote-section">
+
+<div class="container text-center">
+
+<i class="fa-solid fa-quote-left fa-3x text-warning mb-4"></i>
+
+<h2 class="fw-bold">
+
+"Quality means doing it right when no one is looking."
+
+</h2>
+
+<p class="text-muted mt-3">
+— Henry Ford
+</p>
+
+</div>
+
+</section>
+
+
+
+
+
+
+<!-- PRODUCT SHOWCASE -->
+
+<section class="bg-light py-5">
+
+<div class="container">
+
+<h2 class="text-center fw-bold mb-5">
+
+Popular Materials
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+    <div class="product-card">
+
+        <img src="{% static 'images/cement.jpg' %}"
+             class="img-fluid">
+
+        <div class="p-3">
+            <h5>Cement</h5>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="col-md-3">
+
+    <div class="product-card">
+
+        <img src="{% static 'images/steel.jpg' %}"
+             class="img-fluid">
+
+        <div class="p-3">
+            <h5>Steel</h5>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="col-md-3">
+
+    <div class="product-card">
+
+        <img src="{% static 'images/bricks.jpg' %}"
+             class="img-fluid">
+
+        <div class="p-3">
+            <h5>Bricks</h5>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="col-md-3">
+
+    <div class="product-card">
+
+        <img src="{% static 'images/tiles.jpg' %}"
+             class="img-fluid">
+
+        <div class="p-3">
+            <h5>Tiles</h5>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEEDBACK -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="text-center fw-bold mb-5">
+
+Customer Reviews
+
+</h2>
+
+<div class="row g-4">
+
+{% for feedback in supplier_feedbacks %}
+
+<div class="col-md-4">
+
+<div class="review-card">
+
+<h5>
+
+{{ feedback.customer.username }}
+
+</h5>
+
+<small class="text-muted">
+
+Supplier:
+{{ feedback.supplier.username }}
+
+</small>
+
+<div class="my-3">
+
+{% for i in "12345" %}
+
+{% if forloop.counter <= feedback.rating %}
+
+<span class="star">★</span>
+
+{% else %}
+
+☆
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+<p>
+
+{{ feedback.review }}
+
+</p>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<h5 class="text-center">
+
+No reviews available yet.
+
+</h5>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MATERIAL REVIEWS -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="text-center fw-bold mb-5">
+
+⭐ Customer Product Reviews
+
+</h2>
+
+<div class="row">
+
+{% for review in material_reviews %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card shadow border-0 h-100">
+
+{% if review.material.image %}
+
+<img
+src="{{ review.material.image.url }}"
+style="
+height:220px;
+object-fit:cover;
+">
+
+{% endif %}
+
+<div class="card-body">
+
+<h4>
+
+{{ review.material.name }}
+
+</h4>
+
+<p class="text-muted">
+
+By
+
+<b>
+
+{{ review.material.supplier.company_name }}
+
+</b>
+
+</p>
+
+<div class="mb-3">
+
+{% for i in "12345" %}
+
+{% if forloop.counter <= review.rating %}
+
+<span style="color:gold;">
+
+★
+
+</span>
+
+{% else %}
+
+☆
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+<p>
+
+"{{ review.review|truncatewords:20 }}"
+
+</p>
+
+<hr>
+
+<small>
+
+Reviewed by
+
+<b>
+
+{{ review.customer.username }}
+
+</b>
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="text-center">
+
+<h5>
+
+No product reviews yet.
+
+</h5>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta text-center">
+
+<div class="container">
+
+<h2 class="fw-bold">
+
+Ready to Build Smarter?
+
+</h2>
+
+<p class="my-4">
+
+Join Civil Find today and simplify
+construction material buying & selling.
+
+</p>
+
+<a href="{% url 'login' %}"
+class="btn btn-warning btn-lg">
+
+Get Started
+
+</a>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="text-center">
+
+<h4>🏗 Civil Find</h4>
+
+<p>
+
+Construction Material Marketplace
+
+</p>
+
+<p>
+
+© 2026 All Rights Reserved
+
+</p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="mb-4">
+        Notifications
+    </h2>
+
+    {% for n in notifications %}
+
+    <div class="card mb-3">
+
+        <div class="card-body">
+
+            <h6>
+                {{ n.created_at }}
+            </h6>
+
+            <p>
+                {{ n.message }}
+            </p>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="alert alert-info">
+
+        No Notifications Available
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,273 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.detail-card{
+    border:none;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 6px 20px rgba(0,0,0,.1);
+}
+
+.detail-image{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+}
+
+.price{
+    color:#f59e0b;
+    font-size:35px;
+    font-weight:bold;
+}
+
+.review-card{
+    border:none;
+    border-radius:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.star{
+    color:gold;
+}
+
+</style>
+
+<div class="container mt-5">
+
+<div class="card detail-card">
+
+<div class="row g-0">
+
+<!-- IMAGE -->
+
+<div class="col-lg-5">
+
+{% if material.image %}
+
+<img
+src="{{ material.image.url }}"
+class="detail-image">
+
+{% endif %}
+
+</div>
+
+<!-- DETAILS -->
+
+<div class="col-lg-7">
+
+<div class="p-5">
+
+<h1>
+
+{{ material.name }}
+
+</h1>
+
+<p class="text-muted">
+
+Category :
+{{ material.category.name }}
+
+</p>
+
+<div class="price mb-3">
+
+₹ {{ material.price }}
+
+</div>
+
+<p>
+
+⭐ {{ material.average_rating }}/5
+
+</p>
+
+<p>
+
+{{ material.description }}
+
+</p>
+
+<hr>
+
+<h5>
+
+Supplier Details
+
+</h5>
+
+<p>
+
+Company :
+<b>
+
+{{ material.supplier.company_name }}
+
+</b>
+
+</p>
+
+<p>
+
+Email :
+{{ material.supplier.email }}
+
+</p>
+
+<p>
+
+Stock Available :
+{{ material.quantity }}
+
+</p>
+
+<a
+href="{% url 'add_to_cart' material.id %}"
+class="btn btn-success btn-lg">
+
+🛒 Add To Cart
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- REVIEWS -->
+
+<div class="mt-5">
+
+<h2>
+
+Customer Reviews
+
+</h2>
+
+{% for r in reviews %}
+
+<div class="card review-card p-4 mb-3">
+
+<h5>
+
+{{ r.customer.username }}
+
+</h5>
+
+<div class="mb-2">
+
+{% for i in "12345" %}
+
+{% if forloop.counter <= r.rating %}
+
+<span class="star">
+
+★
+
+</span>
+
+{% else %}
+
+☆
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+<p>
+
+{{ r.review }}
+
+</p>
+
+<small>
+
+{{ r.created_at }}
+
+</small>
+
+</div>
+
+{% empty %}
+
+<p>
+
+No reviews yet.
+
+</p>
+
+{% endfor %}
+
+</div>
+
+<!-- REVIEW FORM -->
+
+<div class="mt-5 mb-5">
+
+<div class="card p-4 shadow">
+
+<h3>
+
+Add Your Review
+
+</h3>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>
+
+Rating
+
+</label>
+
+<select
+name="rating"
+class="form-select mb-3">
+
+<option value="1">1 Star</option>
+<option value="2">2 Stars</option>
+<option value="3">3 Stars</option>
+<option value="4">4 Stars</option>
+<option value="5">5 Stars</option>
+
+</select>
+
+<label>
+
+Review
+
+</label>
+
+<textarea
+name="review"
+rows="5"
+class="form-control mb-3">
+
+</textarea>
+
+<button class="btn btn-warning">
+
+Submit Review
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="mb-0">
+                        <i class="bi bi-plus-circle-fill me-2"></i>
+                        Add New Material
+                    </h2>
+                    <p class="mb-0 mt-2">
+                        Add construction materials to your inventory
+                    </p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Material Name
+                            </label>
+                            <input
+                                name="name"
+                                class="form-control"
+                                placeholder="Enter material name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Category
+                            </label>
+
+                            <select name="category" class="form-select">
+                                {% for c in categories %}
+                                <option value="{{ c.id }}">
+                                    {{ c.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">
+                                    Price (₹)
+                                </label>
+
+                                <input
+                                    name="price"
+                                    type="number"
+                                    class="form-control"
+                                    placeholder="Enter price">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">
+                                    Quantity
+                                </label>
+
+                                <input
+                                    name="quantity"
+                                    type="number"
+                                    class="form-control"
+                                    placeholder="Available quantity">
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Description
+                            </label>
+
+                            <textarea
+                                name="description"
+                                rows="4"
+                                class="form-control"
+                                placeholder="Describe the material">
+                            </textarea>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Material Image
+                            </label>
+
+                            <input
+                                type="file"
+                                name="image"
+                                class="form-control">
+
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button class="btn btn-primary btn-lg">
+
+                                <i class="bi bi-check-circle-fill me-2"></i>
+
+                                Add Material
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<h2>Review {{ material.name }}</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Rating</label>
+
+<select name="rating">
+
+<option value="1">1 Star</option>
+<option value="2">2 Stars</option>
+<option value="3">3 Stars</option>
+<option value="4">4 Stars</option>
+<option value="5">5 Stars</option>
+
+</select>
+
+<br><br>
+
+<label>Review</label>
+
+<textarea
+name="review"
+rows="5"
+class="form-control">
+</textarea>
+
+<br>
+
+<button type="submit">
+
+Submit Review
+
+</button>
+
+</form>
+
+
+{% endblock %}

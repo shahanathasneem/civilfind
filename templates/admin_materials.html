@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>All Materials</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Supplier</th>
+    </tr>
+
+    {% for m in materials %}
+    <tr>
+        <td>
+            {% if m.image %}
+                <img src="{{ m.image.url }}" width="70">
+            {% endif %}
+        </td>
+        <td>{{ m.name }}</td>
+        <td>{{ m.category.name }}</td>
+        <td>{{ m.price }}</td>
+        <td>{{ m.quantity }}</td>
+        <td>{{ m.supplier.company_name }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

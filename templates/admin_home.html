@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="text-center mb-4">Admin Dashboard</h2>
+
+<div class="row text-center">
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-primary text-white">
+            <h4>{{ total_users }}</h4>
+            <p>Total Users</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-success text-white">
+            <h4>{{ total_suppliers }}</h4>
+            <p>Suppliers</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-warning text-white">
+            <h4>{{ total_materials }}</h4>
+            <p>Materials</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3 bg-danger text-white">
+            <h4>{{ total_orders }}</h4>
+            <p>Orders</p>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4 class="mt-4">Order Status Chart</h4>
+
+<canvas id="orderChart" width="400" height="150"></canvas>
+
+<!-- Chart JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+var ctx = document.getElementById('orderChart').getContext('2d');
+
+var chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Pending', 'Accepted', 'Rejected'],
+        datasets: [{
+            label: 'Orders',
+            data: ["{{ pending }}", "{{ accepted }}", "{{ rejected }}"],
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+
+{% endblock %}

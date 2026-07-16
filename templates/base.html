@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CivilFind</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<style>
+
+    .dashboard-card{
+    border:none;
+    border-radius:16px;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-3px);
+}
+
+.revenue{
+    border-left:5px solid #16a34a;
+}
+
+.orders{
+    border-left:5px solid #2563eb;
+}
+
+.delivered{
+    border-left:5px solid #0891b2;
+}
+
+.pending{
+    border-left:5px solid #f59e0b;
+}
+
+
+.auth-card{
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.form-control{
+    height: 50px;
+    border-radius: 12px;
+}
+
+textarea.form-control{
+    height: auto;
+}
+
+.civil-btn{
+    background: #ff6b00;
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.civil-btn:hover{
+    background: #e65f00;
+}
+
+.logo-icon{
+    color: #ff6b00;
+}
+
+.page-subtitle{
+    color: gray;
+    font-size: 14px;
+}
+.custom-navbar{
+    background: linear-gradient(90deg,#1f2937,#111827);
+    padding: 12px 0;
+}
+
+.navbar-brand{
+    color:#ff7b00 !important;
+    letter-spacing:1px;
+}
+
+.navbar-brand:hover{
+    color:#ffa94d !important;
+}
+
+.nav-link{
+    color:white !important;
+    margin:0 5px;
+    padding:8px 15px !important;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    background:rgba(255,123,0,0.15);
+    color:#ff7b00 !important;
+    transform:translateY(-2px);
+}
+
+.btn-warning{
+    font-weight:600;
+}
+
+.navbar{
+    box-shadow:0 5px 20px rgba(0,0,0,0.25);
+}
+</style>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark shadow sticky-top custom-navbar">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="{% url 'landing' %}">
+            <i class="bi bi-building-fill-gear me-2"></i>
+            CivilFind
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                {% if user.is_authenticated %}
+
+                    {% if user.user_type == 'customer' %}
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'customer_home' %}">
+                                <i class="bi bi-house-door"></i> Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'customer_materials' %}">
+                                <i class="bi bi-box-seam"></i> Materials
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'view_cart' %}">
+                                <i class="bi bi-cart3"></i> Cart
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'my_orders' %}">
+                                <i class="bi bi-bag-check"></i> Orders
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'notifications' %}">
+                                <i class="bi bi-bell-fill"></i> Notifications
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'all_suppliers' %}">
+                                <i class="bi bi-truck"></i> Suppliers
+                            </a>
+                        </li>
+
+                    {% elif user.user_type == 'supplier' %}
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'supplier_home' %}">
+                                <i class="bi bi-house-door"></i> Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'add_material' %}">
+                                <i class="bi bi-plus-circle"></i> Add Material
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'supplier_materials' %}">
+                                <i class="bi bi-bricks"></i> Materials
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'supplier_revenue' %}">
+                                <i class="bi bi-graph-up-arrow"></i> Revenue
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'supplier_orders' %}">
+                                <i class="bi bi-list-check"></i> Orders
+                            </a>
+                        </li>
+
+                    {% elif user.is_superuser %}
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'admin_home' %}">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'admin_materials' %}">
+                                <i class="bi bi-box-seam"></i> Materials
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'category_list' %}">
+                                <i class="bi bi-grid"></i> Categories
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'supplier_approvals' %}">
+                                <i class="bi bi-patch-check"></i> Approvals
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-warning rounded-pill px-4"
+                           href="{% url 'logout' %}">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">
+                            Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'register_customer' %}">
+                            Customer
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'register_supplier' %}">
+                            Supplier
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+    <div class="container mt-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+
+
+    <!-- ================= CHAT BUTTON ================= -->
+
+    <button onclick="toggleChat()" style="
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+border-radius:50%;
+border:none;
+background:#007bff;
+color:white;
+font-size:24px;
+cursor:pointer;
+z-index:999;
+box-shadow:0 0 10px rgba(0,0,0,0.3);
+">
+
+        💬
+
+    </button>
+
+
+
+    <!-- ================= CHAT BOX ================= -->
+
+    <div id="chatBox" style="
+display:none;
+position:fixed;
+bottom:90px;
+right:20px;
+width:350px;
+background:white;
+border-radius:12px;
+overflow:hidden;
+z-index:999;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+font-family:Arial;
+">
+
+
+
+
+        <!-- HEADER -->
+
+        <div style="
+background:#007bff;
+color:white;
+padding:12px;
+font-size:18px;
+font-weight:bold;
+">
+
+            CivilFind Assistant 🤖
+
+        </div>
+
+
+
+
+
+        <!-- CHAT MESSAGES -->
+
+        <div id="chatMessages" style="
+height:350px;
+overflow-y:auto;
+padding:10px;
+background:#f5f5f5;
+">
+
+            <div style="margin-bottom:10px;">
+
+                <span style="
+background:#e9ecef;
+padding:10px;
+border-radius:10px;
+display:inline-block;
+">
+
+                    Hello 👋 <br>
+
+                    Ask me about:
+                    <br><br>
+
+                    • Cement <br>
+                    • Steel <br>
+                    • Sand <br>
+                    • Paint <br>
+                    • Bricks
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+
+
+        <!-- INPUT AREA -->
+
+        <div style="padding:10px; background:white;">
+
+            <input type="text" id="chatInput" placeholder="Ask about materials..." class="form-control">
+
+            <button onclick="sendMessage()" class="btn btn-primary w-100 mt-2">
+
+                Send
+
+            </button>
+
+            <button onclick="startVoice()" class="btn btn-dark w-100 mt-2">
+
+                🎤 Speak
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <script>
+
+
+
+        // ================= TOGGLE CHAT =================
+
+        function toggleChat() {
+
+            let box =
+                document.getElementById("chatBox");
+
+            if (box.style.display === "none") {
+
+                box.style.display = "block";
+
+            }
+
+            else {
+
+                box.style.display = "none";
+            }
+        }
+
+
+        function startVoice() {
+
+            let recognition =
+                new webkitSpeechRecognition();
+
+            recognition.lang = "en-US";
+
+            recognition.onresult = function (event) {
+
+                let text =
+                    event.results[0][0].transcript;
+
+                document.getElementById("chatInput").value =
+                    text;
+
+                sendMessage();
+            };
+
+            recognition.start();
+        }
+
+        // ================= SEND MESSAGE =================
+
+        function sendMessage() {
+
+            let input =
+                document.getElementById("chatInput");
+
+            let message =
+                input.value.trim();
+
+            if (!message) {
+                return;
+            }
+
+            let chat =
+                document.getElementById("chatMessages");
+
+
+
+            // ================= USER MESSAGE =================
+
+            chat.innerHTML += `
+
+    <div style="
+    text-align:right;
+    margin-bottom:10px;
+    ">
+
+        <span style="
+        background:#007bff;
+        color:white;
+        padding:10px;
+        border-radius:10px;
+        display:inline-block;
+        max-width:80%;
+        ">
+
+        ${message}
+
+        </span>
+
+    </div>
+
+    `;
+
+
+
+
+            // ================= FETCH BOT RESPONSE =================
+
+            fetch(`/materials/chatbot/?q=${encodeURIComponent(message)}`)
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    let reply = "";
+
+
+
+                    // ================= BOT RESPONSE =================
+
+                    reply += `
+
+        <div style="
+        text-align:left;
+        margin-bottom:10px;
+        ">
+
+        <span style="
+        background:#e9ecef;
+        padding:10px;
+        border-radius:10px;
+        display:inline-block;
+        max-width:90%;
+        ">
+
+        `;
+
+
+
+                    // TEXT RESPONSE
+
+                    if (data.response) {
+
+                        reply += `
+                ${data.response}<br><br>
+            `;
+                    }
+
+
+
+                    // CATEGORY BUTTONS
+
+                    if (data.categories) {
+
+                        reply += `
+            <b>Categories:</b><br><br>
+            `;
+
+                        data.categories.forEach(c => {
+
+                            reply += `
+
+                <button
+
+                onclick="selectCategory('${c}')"
+
+                style="
+                margin:3px;
+                border:none;
+                background:#007bff;
+                color:white;
+                padding:5px 10px;
+                border-radius:5px;
+                cursor:pointer;
+                ">
+
+                ${c}
+
+                </button>
+
+                `;
+                        });
+
+                        reply += `<br><br>`;
+                    }
+
+
+
+
+                    // MATERIALS
+
+                    if (data.materials) {
+
+                        data.materials.forEach(m => {
+
+                            reply += `
+
+        <div style="
+        border:1px solid #ddd;
+        padding:10px;
+        border-radius:10px;
+        margin-top:10px;
+        background:white;
+        ">
+
+        
+
+        <br><br>
+
+        <b>${m.name}</b><br>
+
+        💰 ₹${m.price}<br>
+
+        📂 ${m.category}<br>
+
+        👤 ${m.supplier}<br><br>
+
+
+        
+
+        </div>
+
+        `;
+                        });
+                    }
+
+
+
+                    reply += `
+
+        </span>
+
+        </div>
+
+        `;
+
+
+
+                    chat.innerHTML += reply;
+                    if (data.response) {
+
+                        let speechText = data.response || "";
+
+                        if (data.materials) {
+
+                            data.materials.forEach(m => {
+
+                                speechText +=
+                                    m.name + " price " + m.price + ". ";
+                            });
+                        }
+
+                        speakText(speechText);
+                    }
+
+
+                    // AUTO SCROLL
+
+                    chat.scrollTop =
+                        chat.scrollHeight;
+
+                })
+
+                .catch(error => {
+
+                    chat.innerHTML += `
+
+        <div style="margin-bottom:10px;">
+
+        <span style="
+        background:#ffdddd;
+        padding:10px;
+        border-radius:10px;
+        display:inline-block;
+        ">
+
+        Error loading chatbot response
+
+        </span>
+
+        </div>
+
+        `;
+                });
+
+
+
+
+            // CLEAR INPUT
+
+            input.value = "";
+        }
+
+
+
+        function speakText(text) {
+
+            let speech =
+                new SpeechSynthesisUtterance();
+
+            speech.text = text;
+
+            speech.lang = "en-US";
+
+            speech.rate = .8;
+
+            speech.pitch = 2;
+
+            window.speechSynthesis.speak(speech);
+        }
+
+
+
+        // ================= CATEGORY BUTTON =================
+
+        function selectCategory(category) {
+
+            document.getElementById("chatInput").value =
+                category;
+
+            sendMessage();
+        }
+
+
+
+
+
+        // ================= ENTER KEY =================
+
+        document.getElementById("chatInput")
+
+            .addEventListener("keypress", function (event) {
+
+                if (event.key === "Enter") {
+
+                    sendMessage();
+                }
+
+            });
+
+    </script>
+</body>
+
+</html>
